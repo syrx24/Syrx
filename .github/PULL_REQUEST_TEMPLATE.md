@@ -17,7 +17,7 @@ Related issue: <!-- e.g. Fixes #12 -->
 <!-- Describe how you tested these changes. -->
 
 - [ ] `ruff check packages tests scripts`
-- [ ] `pytest -c pyproject.toml tests/unit tests/integration -m "not real_model and not slow"`
+- [ ] `pytest -c pyproject.toml tests/unit -m "not real_model and not slow"`
 - [ ] Added or updated tests for the change (if applicable)
 
 ## Checklist
