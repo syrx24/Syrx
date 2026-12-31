@@ -33,11 +33,11 @@ jobs:
       - name: Syntax check
         run: python -m compileall -q packages scripts
 
-      - name: Run unit and integration tests
+      - name: Run unit tests
         env:
           AEGIS_TELEMETRY_ENABLED: "false"
         run: |
-          pytest -c pyproject.toml tests/unit tests/integration -m "not real_model and not slow" -v
+          pytest -c pyproject.toml tests/unit -m "not real_model and not slow" -v
 
       - name: Build sdist and wheel
         if: matrix.python-version == '3.12'

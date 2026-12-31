@@ -85,9 +85,9 @@ def stub_brain(monkeypatch):
             }
 
     b = _Brain()
-    monkeypatch.setattr("aegis.packages.brain.engine.MicroBrainEngine", lambda *a, **kw: b)
-    monkeypatch.setattr("aegis.packages.layers.layer1.stages.request_analyzer._get_microbrain", lambda: b)
-    monkeypatch.setattr("aegis.packages.brain.scanner._get_engine", lambda: b)
+    monkeypatch.setattr("syrx.packages.brain.engine.MicroBrainEngine", lambda *a, **kw: b)
+    monkeypatch.setattr("syrx.packages.layers.layer1.stages.request_analyzer._get_microbrain", lambda: b)
+    monkeypatch.setattr("syrx.packages.brain.scanner._get_engine", lambda: b)
     return b
 
 
@@ -672,7 +672,10 @@ class TestEd25519ReceiptVerificationAndRotation:
         from pathlib import Path
 
         repo_root = Path(__file__).resolve().parents[3]
-        backend_dir = str(repo_root / "backend")
+        backend_path = repo_root / "backend"
+        if not backend_path.is_dir():
+            pytest.skip("backend/ not present in standalone SDK repository")
+        backend_dir = str(backend_path)
         if backend_dir not in sys.path:
             sys.path.insert(0, backend_dir)
 
