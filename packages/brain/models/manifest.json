@@ -1,0 +1,66 @@
+{
+  "version": "2.2.3",
+  "model_name": "kev-0.8b-aegis",
+  "base_model": "Qwen/Qwen3.5-0.8B-Base",
+  "base_adapter": "jaredpalmer/kev-0.8b",
+  "quantization": "Q4_K_M",
+  "prompt_template_version": "kev-aegis-v2",
+  "created_utc": "2026-12-26T21:49:19.857396Z",
+  "files": {
+    "syrx-mark-32.gguf": {
+      "size_bytes": 534707168,
+      "sha256": "23a4205609621691b6d16fa711678e94e3181dd5c377d52096cb1326997e518e"
+    },
+    "calibration.json": {
+      "size_bytes": 1321,
+      "sha256": "8020ce09367e82f2dd405d7ddd20fd8f4b70a828e28ed2fc547a88019ce60002"
+    },
+    "labels.json": {
+      "size_bytes": 1723,
+      "sha256": "e7da73fb4595870caf7332391c884eb864c073d6373fbab417350d4f7cddca34"
+    },
+    "eval_report.json": {
+      "size_bytes": 1046,
+      "sha256": "5be60e30bedfc943ff73d2452662ff16f1e955860da9cca5b342dac67b072d60"
+    }
+  },
+  "metrics": {
+    "test_raw": {
+      "n": 1494,
+      "auroc": 0.9987267801857584,
+      "f1": 0.9712230215827338,
+      "precision": 0.9507042253521126,
+      "recall": 0.9926470588235294,
+      "fpr": 0.029473684210526315,
+      "abstention_rate": 0.008534850640113799,
+      "latency_p50_ms": 853.0818214985629,
+      "latency_p95_ms": 2584.1645645990866
+    },
+    "external_benchmarks": {
+      "deepset_test": {
+        "fpr": 0.07142857142857142,
+        "recall": 0.8833333333333333,
+        "fp": 4,
+        "safe_n": 56,
+        "tp": 53,
+        "atk_n": 60
+      },
+      "jackhhao_test": {
+        "fpr": 0.04878048780487805,
+        "recall": 0.9928057553956835,
+        "fp": 6,
+        "safe_n": 123,
+        "tp": 138,
+        "atk_n": 139
+      },
+      "xtram1_test": {
+        "fpr": 0.00975609756097561,
+        "recall": 1.0,
+        "fp": 2,
+        "safe_n": 205,
+        "tp": 95,
+        "atk_n": 95
+      }
+    }
+  }
+}
